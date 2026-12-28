@@ -10,7 +10,7 @@ APK_NAME="ClockSec"
 cd "$(dirname "$0")"
 
 echo "[1/7] clean"
-rm -rf "$OUT"
+rm -rf "$OUT" 2>/dev/null || rm -rf "${OUT:?}"/*
 mkdir -p "$OUT/classes" "$OUT/dex"
 
 echo "[2/7] javac"
@@ -33,8 +33,7 @@ echo "[4/7] aapt2"
     -R "$OUT/res.zip" \
     --auto-add-overlay \
     --manifest app/src/main/AndroidManifest.xml \
-    --min-sdk-version 29 --target-sdk-version 29 \
-    --version-code 1 --version-name 1.0
+    --min-sdk-version 29 --target-sdk-version 29
 
 echo "[5/7] 注入 dex 与 META-INF/xposed"
 python - "$OUT" "$APK_NAME" <<'PY'
